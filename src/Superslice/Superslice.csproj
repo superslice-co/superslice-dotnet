@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.0</TargetFrameworks>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>Superslice</RootNamespace>
+    <PackageId>Superslice</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Superslice</Authors>
+    <Description>Official .NET library for the Superslice API: slice 3D models on the real Bambu Studio, Creality Print, ElegooSlicer and PrusaSlicer engines.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://docs.superslice.co</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/superslice-co/superslice-dotnet</RepositoryUrl>
+    <PackageTags>superslice;3d-printing;slicer;api-client;sdk</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="Superslice.Tests" />
+  </ItemGroup>
+</Project>
