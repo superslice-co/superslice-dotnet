@@ -175,6 +175,22 @@ Without an API key argument the client reads `SUPERSLICE_API_KEY` and throws `Ar
 
 Other resources: `client.Models` (`GetAsync`, `DeleteAsync`), `client.Presets` (`CreateAsync`, `ListAsync`, `GetAsync`, `UpdateAsync`, `DeleteAsync`), `client.Pricing` (`GetAsync`, `SetAsync`, `DeleteAsync`), `client.Slicers` (`ListAsync`, `UpdateAsync`). Every async method takes a `CancellationToken`.
 
+To pin app versions, pick them and say how each tracks presets:
+
+```csharp
+await client.Slicers.UpdateAsync(Slicers.BambuStudio, new SlicerUpdate
+{
+    Mode = SlicerMode.Pick,
+    Versions = new[]
+    {
+        new SlicerVersionChoice { AppVersion = "02.09.01.70", Presets = "latest" },
+        new SlicerVersionChoice { AppVersion = "02.08.00.67", Presets = "02.08.00.60" },
+    },
+});
+```
+
+`client.Engines.ListAllAsync()` also returns retired releases, with their dates and the vendor's change notes. A slice's `EngineRelease` also accepts a bare app version such as `"02.09.02.62"`.
+
 ## Tests
 
 ```bash

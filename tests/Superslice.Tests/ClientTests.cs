@@ -301,9 +301,13 @@ public class ClientTests
         await c.Pricing.DeleteAsync();
         Assert.Equal("/v1/pricing", h.Requests[5].Path);
 
-        var sl = await c.Slicers.UpdateAsync("bambu-studio", new SlicerUpdate { Mode = SlicerMode.Pick, EngineReleases = new[] { "r" } });
+        var sl = await c.Slicers.UpdateAsync("bambu-studio", new SlicerUpdate
+        {
+            Mode = SlicerMode.Pick,
+            Versions = new[] { new SlicerVersionChoice { AppVersion = "02.09.01.70", Presets = "latest" } },
+        });
         Assert.Equal("PUT", h.Requests[6].Method);
-        Assert.Equal("""{"mode":"pick","engine_releases":["r"]}""", h.Requests[6].Body);
+        Assert.Equal("""{"mode":"pick","versions":[{"app_version":"02.09.01.70","presets":"latest"}]}""", h.Requests[6].Body);
         Assert.Equal("bambu-studio", sl.Name);
 
         await c.Models.DeleteAsync("mdl_1");

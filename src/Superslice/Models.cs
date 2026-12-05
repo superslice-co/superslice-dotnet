@@ -149,7 +149,15 @@ namespace Superslice
     public sealed record SlicerUpdate
     {
         public string Mode { get; init; } = "";
-        public IReadOnlyList<string>? EngineReleases { get; init; }
+        /// <summary>Pick mode: the app versions to allow and how each tracks presets.</summary>
+        public IReadOnlyList<SlicerVersionChoice>? Versions { get; init; }
+    }
+
+    public sealed record SlicerVersionChoice
+    {
+        public string AppVersion { get; init; } = "";
+        /// <summary>"latest" (the default when null), or a preset version to stay on.</summary>
+        public string? Presets { get; init; }
     }
 
     public sealed record PricingVariationRequest
@@ -355,6 +363,16 @@ namespace Superslice
         public string Mode { get; init; } = "";
         public IReadOnlyList<string> EngineReleases { get; init; } = Array.Empty<string>();
         public string? DefaultEngineRelease { get; init; }
+        public IReadOnlyList<SlicerVersion> Versions { get; init; } = Array.Empty<SlicerVersion>();
+    }
+
+    public sealed record SlicerVersion
+    {
+        public string AppVersion { get; init; } = "";
+        /// <summary>"latest", or the preset version this app version stays on.</summary>
+        public string Presets { get; init; } = "";
+        /// <summary>The release it resolves to now, or null if none is available.</summary>
+        public string? EngineRelease { get; init; }
     }
 
     public sealed record EngineSupports
@@ -371,7 +389,11 @@ namespace Superslice
         public string Status { get; init; } = "";
         public EngineSupports Supports { get; init; } = new();
         public DateTimeOffset? ReleasedAt { get; init; }
+        /// <summary>When this app version came out. Releases sort by it, newest first.</summary>
+        public DateTimeOffset? AppReleasedAt { get; init; }
         public DateTimeOffset? RetiresAt { get; init; }
+        /// <summary>The vendor's change notes for this release.</summary>
+        public string? Notes { get; init; }
     }
 
     public sealed record Printer

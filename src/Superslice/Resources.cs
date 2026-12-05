@@ -120,6 +120,10 @@ namespace Superslice
         public Task<IReadOnlyList<Engine>> ListAsync(CancellationToken cancellationToken = default) =>
             ListAsync<Engine>("/v1/engines", cancellationToken);
 
+        /// <summary>Lists every release, retired ones included (status "retired"), for a changelog.</summary>
+        public Task<IReadOnlyList<Engine>> ListAllAsync(CancellationToken cancellationToken = default) =>
+            ListAsync<Engine>("/v1/engines?status=all", cancellationToken);
+
         /// <remarks>The release is an engine id such as bambu-studio@02.09.01.70+02.09.00.74.</remarks>
         public Task<IReadOnlyList<Printer>> PrintersAsync(string release, CancellationToken cancellationToken = default) =>
             ListAsync<Printer>($"/v1/engines/{Esc(release)}/printers", cancellationToken);

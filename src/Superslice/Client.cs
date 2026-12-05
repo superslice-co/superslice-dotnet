@@ -20,7 +20,7 @@ namespace Superslice
     /// <summary>Entry point. Create one per application and reuse it.</summary>
     public sealed class SupersliceClient : IDisposable
     {
-        public const string Version = "0.1.0";
+        public const string Version = "1.1.0";
         public const string DefaultBaseUrl = "https://api.superslice.co";
         internal const string UserAgent = "superslice-dotnet/" + Version;
 

@@ -13,8 +13,10 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Tag matches csproj version
-        run: grep -q "<Version>${GITHUB_REF_NAME#v}</Version>" src/Superslice/Superslice.csproj
+      - name: Tag matches csproj and Client.Version
+        run: |
+          grep -q "<Version>${GITHUB_REF_NAME#v}</Version>" src/Superslice/Superslice.csproj
+          grep -q "Version = \"${GITHUB_REF_NAME#v}\"" src/Superslice/Client.cs
       - run: dotnet test --filter "Category!=Live"
       - run: dotnet pack src/Superslice -c Release -o out
       - uses: NuGet/login@v1.2.0
