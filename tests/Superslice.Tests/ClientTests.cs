@@ -19,7 +19,7 @@ public class ClientTests
         var s = await c.Slices.GetAsync("job_1");
         var r = h.Requests[0];
         Assert.Equal("Bearer sk_test_123", r.Header("Authorization"));
-        Assert.Equal("superslice-dotnet/0.1.0", r.Header("User-Agent"));
+        Assert.Equal("superslice-dotnet/" + SupersliceClient.Version, r.Header("User-Agent"));
         Assert.Equal("/v1/slices/job_1", r.Path);
         Assert.Equal(1234, s.Price!.TotalMinor);
         Assert.Equal(7.92, s.Result!.FilamentG);
