@@ -83,6 +83,12 @@ namespace Superslice
         public PlanLimitException(string message, ApiProblem problem) : base(message, problem) { }
     }
 
+    /// <summary>410: the slicer version named, or every version the organisation picked, has retired. Pick a newer version.</summary>
+    public sealed class RetiredException : SupersliceException
+    {
+        public RetiredException(string message, ApiProblem problem) : base(message, problem) { }
+    }
+
     /// <summary>5xx.</summary>
     public sealed class ServerException : SupersliceException
     {

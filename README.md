@@ -108,6 +108,7 @@ Every error extends `SupersliceException` and carries `Status`, `Code`, `Title`,
 | `PermissionException` | 403 |
 | `NotFoundException` | 404 |
 | `ConflictException` | 409 |
+| `RetiredException` | 410 |
 | `RateLimitException` | 429 |
 | `ServerException` | 5xx |
 | `ConnectionException` | no answer from the API |

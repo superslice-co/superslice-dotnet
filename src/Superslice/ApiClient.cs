@@ -129,6 +129,7 @@ namespace Superslice
                 429 => new RateLimitException(msg, p),
                 400 or 413 => new InvalidRequestException(msg, p),
                 402 => new PlanLimitException(msg, p),
+                410 => new RetiredException(msg, p),
                 >= 500 => new ServerException(msg, p),
                 _ => new SupersliceException(msg, p),
             };

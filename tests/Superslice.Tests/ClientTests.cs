@@ -102,6 +102,7 @@ public class ClientTests
     [InlineData(413, typeof(InvalidRequestException))]
     [InlineData(401, typeof(AuthenticationException))]
     [InlineData(402, typeof(PlanLimitException))]
+    [InlineData(410, typeof(RetiredException))]
     [InlineData(403, typeof(PermissionException))]
     [InlineData(404, typeof(NotFoundException))]
     [InlineData(409, typeof(ConflictException))]
