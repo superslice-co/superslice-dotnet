@@ -21,14 +21,9 @@ Superslice is a slicing API for 3D print quotes: send a model and get print time
 
 ## Install
 
-The package is not published to NuGet yet. Until it is, install from GitHub:
-
 ```bash
-git clone https://github.com/superslice-co/superslice-dotnet.git
-dotnet add <your-project> reference superslice-dotnet/src/Superslice/Superslice.csproj
+dotnet add package Superslice
 ```
-
-Once it is on NuGet: `dotnet add package Superslice`.
 
 It targets net8.0 and netstandard2.0 (so .NET Framework 4.6.1+ and .NET Core 2.0+ work), and depends only on System.Text.Json on netstandard2.0.
 
