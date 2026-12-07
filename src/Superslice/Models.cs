@@ -160,13 +160,19 @@ namespace Superslice
         public string? Presets { get; init; }
     }
 
+    /// <summary>
+    /// A different amount when a slice matches. Kind "filament", "machine" or "process" uses Slicer and Preset or PresetId;
+    /// "supports" uses Value "on" or "off"; "setting" uses Slicer, Key and Value; "metadata" uses Key and Value.
+    /// </summary>
     public sealed record PricingVariationRequest
     {
         public string Kind { get; init; } = "";
-        public string Slicer { get; init; } = "";
+        public string? Slicer { get; init; }
         public string Amount { get; init; } = "";
         public string? Preset { get; init; }
         public string? PresetId { get; init; }
+        public string? Key { get; init; }
+        public string? Value { get; init; }
     }
 
     public sealed record PricingLineRequest
@@ -338,6 +344,8 @@ namespace Superslice
         public string Preset { get; init; } = "";
         public string? PresetId { get; init; }
         public string? PresetStatus { get; init; }
+        public string? Key { get; init; }
+        public string? Value { get; init; }
     }
 
     public sealed record PricingLine
