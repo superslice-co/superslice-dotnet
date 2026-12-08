@@ -94,7 +94,7 @@ await foreach (var s in client.Slices.ListAllAsync())
 var slice = await client.Slices.CreateAsync(request, idempotencyKey: "order-1042");
 ```
 
-Repeating a key returns the same slice. A `POST /v1/slices` is retried only when you pass a key, because a retry without one could slice twice.
+Repeating an idempotency key returns the same slice. A `POST /v1/slices` is retried only when you pass an idempotency key, because a retry without one could slice twice.
 
 ## Errors
 
@@ -134,7 +134,9 @@ catch (SupersliceException e) when (e.Code == "slice_limit_reached")
 
 On 429 the client waits for `Retry-After` (1 s if absent). On 5xx and network errors it backs off 0.5 s, 1 s, 2 s. It retries up to `MaxRetries` times (default 2). GET, PUT, PATCH and DELETE retry freely. `POST /v1/slices` retries only with an idempotency key. `POST /v1/presets` is not retried.
 
-## Webhooks
+## Callbacks
+
+The library calls them webhooks, so the code is in `client.Webhooks`.
 
 Verify the raw request body before parsing it:
 
@@ -176,7 +178,7 @@ Without an API key argument the client reads `SUPERSLICE_API_KEY` and throws `Ar
 
 Other resources: `client.Models` (`GetAsync`, `DeleteAsync`), `client.Presets` (`CreateAsync`, `ListAsync`, `GetAsync`, `UpdateAsync`, `DeleteAsync`), `client.Pricing` (`GetAsync`, `SetAsync`, `DeleteAsync`), `client.Slicers` (`ListAsync`, `UpdateAsync`). Every async method takes a `CancellationToken`.
 
-To pin app versions, pick them and say how each tracks presets:
+To choose slicer versions, list them and give each a preset version, or `latest` to follow new ones:
 
 ```csharp
 await client.Slicers.UpdateAsync(Slicers.BambuStudio, new SlicerUpdate
@@ -190,7 +192,7 @@ await client.Slicers.UpdateAsync(Slicers.BambuStudio, new SlicerUpdate
 });
 ```
 
-`client.Engines.ListAllAsync()` also returns retired releases, with their dates and the vendor's change notes. A slice's `EngineRelease` also accepts a bare app version such as `"02.09.02.62"`.
+`client.Engines.ListAllAsync()` also returns retired releases, with their dates and the vendor's change notes. A slice's `EngineRelease` also accepts a bare slicer version such as `"02.09.02.62"`.
 
 ## Tests
 
