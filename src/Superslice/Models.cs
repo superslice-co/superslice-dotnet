@@ -132,6 +132,10 @@ namespace Superslice
         public string? EngineRelease { get; init; }
         public string? ModelSettings { get; init; }
         public string? PlateType { get; init; }
+        /// <summary>The model's size in percent, 10 to 1000; 100 is as uploaded. Not on creality-print.</summary>
+        public double? Scale { get; init; }
+        /// <summary>Let the slicer turn the model to print best. bambu-studio and elegoo-slicer only.</summary>
+        public bool? Orient { get; init; }
         public SupportSettings? Supports { get; init; }
         public IDictionary<string, string>? Overrides { get; init; }
         public string? CallbackUrl { get; init; }
@@ -284,6 +288,9 @@ namespace Superslice
         public SliceEngine Engine { get; init; } = new();
         public SlicePreset Preset { get; init; } = new();
         public IReadOnlyDictionary<string, string> Overrides { get; init; } = new Dictionary<string, string>();
+        /// <summary>null when sliced as uploaded.</summary>
+        public double? Scale { get; init; }
+        public bool Orient { get; init; }
         public SliceResult? Result { get; init; }
         public ErrorInfo? Error { get; init; }
         public Price? Price { get; init; }
