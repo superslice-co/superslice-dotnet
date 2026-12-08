@@ -91,10 +91,10 @@ await foreach (var s in client.Slices.ListAllAsync())
 ## Idempotency
 
 ```csharp
-var slice = await client.Slices.CreateAsync(request, idempotencyKey: "order-1042");
+var slice = await client.Slices.CreateAsync(request, idempotencyKey: "order-1042-line-1");
 ```
 
-Repeating an idempotency key returns the same slice. A `POST /v1/slices` is retried only when you pass an idempotency key, because a retry without one could slice twice.
+Repeating an idempotency key returns the same slice. Use one key per quote request, such as the order id plus the line item id, or a UUID you save with the line. A second file in the same order, or a shopper who changes the file or settings, needs a new key. The same key with a different file or settings throws `ConflictException` (`idempotency_conflict`). A `POST /v1/slices` is retried only when you pass an idempotency key, because a retry without one could slice twice.
 
 ## Errors
 
