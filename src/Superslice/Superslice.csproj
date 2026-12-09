@@ -6,9 +6,9 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <RootNamespace>Superslice</RootNamespace>
     <PackageId>Superslice</PackageId>
-    <Version>1.1.3</Version>
+    <Version>1.1.4</Version>
     <Authors>Superslice</Authors>
-    <Description>Official .NET library for the Superslice API: slice 3D models on the real Bambu Studio, Creality Print, ElegooSlicer and PrusaSlicer engines.</Description>
+    <Description>Official .NET library for the Superslice API: slice 3D models on the real Bambu Studio, Creality Print, ElegooSlicer, OrcaSlicer and PrusaSlicer engines.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://docs.superslice.co</PackageProjectUrl>
     <RepositoryUrl>https://github.com/superslice-co/superslice-dotnet</RepositoryUrl>

@@ -14,6 +14,7 @@ namespace Superslice
         public const string BambuStudio = "bambu-studio";
         public const string CrealityPrint = "creality-print";
         public const string ElegooSlicer = "elegoo-slicer";
+        public const string OrcaSlicer = "orca-slicer";
         public const string PrusaSlicer = "prusa-slicer";
     }
 
@@ -134,7 +135,7 @@ namespace Superslice
         public string? PlateType { get; init; }
         /// <summary>The model's size in percent, 10 to 1000; 100 is as uploaded. Not on creality-print.</summary>
         public double? Scale { get; init; }
-        /// <summary>Let the slicer turn the model to print best. bambu-studio and elegoo-slicer only.</summary>
+        /// <summary>Let the slicer turn the model to print best. bambu-studio, elegoo-slicer and orca-slicer only.</summary>
         public bool? Orient { get; init; }
         public SupportSettings? Supports { get; init; }
         public IDictionary<string, string>? Overrides { get; init; }
@@ -414,6 +415,7 @@ namespace Superslice
     public sealed record Printer
     {
         public string Name { get; init; } = "";
+        public string Vendor { get; init; } = "";
         public string? PrinterModel { get; init; }
         public IReadOnlyList<string>? PlateTypes { get; init; }
         public string? DefaultProcess { get; init; }
